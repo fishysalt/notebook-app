@@ -1,3 +1,4 @@
+
 # Mini Notes with LLM Summary (Anna App)
 ## 项目概述
 基于 Anna App 本地开发模型实现笔记CRUD + Executa Tool LLM 总结，严格遵循 Host API、stdio JSON-RPC、sampling 反向RPC规范。
@@ -22,3 +23,4 @@ cd frontend
 pnpm install
 pnpm run build
 # 产物输出至根目录 dist/
+
