@@ -1,0 +1,52 @@
+name: Build & Release Executa Binary
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-darwin-arm64:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: GOARCH=arm64 GOOS=darwin go build -o mini-notes-summarizer ./executa/main.go
+      - run: tar -czf mini-notes-summarizer-0.1.0-darwin-arm64.tar.gz mini-notes-summarizer
+      - uses: actions/upload-artifact@v4
+        with: { path: "*.tar.gz" }
+
+  build-darwin-x86:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: GOARCH=amd64 GOOS=darwin go build -o mini-notes-summarizer ./executa/main.go
+      - run: tar -czf mini-notes-summarizer-0.1.0-darwin-x86_64.tar.gz mini-notes-summarizer
+      - uses: actions/upload-artifact@v4
+        with: { path: "*.tar.gz" }
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - run: go build -o mini-notes-summarizer.exe ./executa/main.go
+      - run: 7z a mini-notes-summarizer-0.1.0-windows-x86_64.zip mini-notes-summarizer.exe
+      - uses: actions/upload-artifact@v4
+        with: { path: "*.zip" }
+
+  release:
+    needs: [build-darwin-arm64, build-darwin-x86, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.tar.gz
+            *.zip

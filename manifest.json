@@ -1,0 +1,26 @@
+{
+  "schema": "anna-app/v1",
+  "dev": {
+    "harness": "memory",
+    "no_login": true
+  },
+  "permissions": ["storage", "tools"],
+  "ui": {
+    "bundle": {
+      "entry": "./dist/index.html"
+    },
+    "host_api": {
+      "storage": true,
+      "tools": true
+    },
+    "views": [
+      {
+        "route": "/",
+        "title": "Mini Notes"
+      }
+    ]
+  },
+  "required_executas": [
+    "mini-notes-summarizer@0.1.0"
+  ]
+}

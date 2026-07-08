@@ -1,0 +1,11 @@
+# 前端依赖
+node_modules/
+.pnpm-store/
+dist/
+build/
+*.log
+.env
+.env.local
+
+# 系统换行无关，可加可不加
+.DS_Store
